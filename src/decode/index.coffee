@@ -19,7 +19,7 @@ decode = Fn.curry ( template, url ) ->
   # to do that, we first build up an array of
   # parser functions, which we'll combine later
   # to build the parser
-  patterns = []  
+  patterns = []
 
   # we now traverse the template's parse tree
   # building up our list of parsers as we go
@@ -28,7 +28,7 @@ decode = Fn.curry ( template, url ) ->
   protocol = tree.origin?.protocol?
   domain = tree.origin?.domain?
   slash = ( /^[A-Za-z][A-Za-z0-9\+\-\.]*:\//.test template )
-  absolute = ( ! protocol ) || domain || slash
+  absolute = ( !protocol ) || domain || slash
 
   traverse tree,
     protocol: Fn.pipe [

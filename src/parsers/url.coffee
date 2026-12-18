@@ -16,10 +16,10 @@ domain = Parse.pipe [
 
 origin = Parse.pipe [
   Parse.any [
-    Parse.all [ 
+    Parse.all [
       scheme
       Parse.skip Parse.text "//"
-      domain 
+      domain
     ]
     Parse.all [ scheme ]
   ]
@@ -49,7 +49,7 @@ url = Parse.parser Parse.pipe [
   Parse.all [
     Parse.optional origin
     Parse.optional path
-    Parse.optional query 
+    Parse.optional query
   ]
   Parse.merge
   Parse.verify "origin or path",

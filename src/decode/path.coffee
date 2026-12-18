@@ -30,7 +30,7 @@ handlers = ( bindings, state ) ->
   literal: ( text ) ->
     state.optional = false
     elements = [ Common.component ]
-    if ( ! ( state.first && ( ! state.absolute ) ) )
+    if ( !( state.first && ( !state.absolute )))
       elements.unshift Parse.skip delimiter
     state.first = false
     Parse.skip Parse.pipe [
@@ -42,19 +42,19 @@ handlers = ( bindings, state ) ->
   default: ( variable ) ->
     state.optional = false
     elements = [ component variable ]
-    if ( ! ( state.first && ( ! state.absolute ) ) )
+    if ( !( state.first && ( !state.absolute )))
       elements.unshift Parse.skip delimiter
     state.first = false
     Parse.pipe [
       Parse.all elements
       Parse.first
     ]
-    
+
 
   "?": ( variable ) ->
     bindings[ variable ] = null
     elements = [ component variable ]
-    if ( ! ( state.first && ( ! state.absolute ) ) )
+    if ( !( state.first && ( !state.absolute )))
       elements.unshift Parse.skip delimiter
     state.first = false
     Parse.optional Parse.all elements
@@ -62,7 +62,7 @@ handlers = ( bindings, state ) ->
   "*": ( variable ) ->
     bindings[ variable ] = []
     elements = [ list variable ]
-    if ( ! ( state.first && ( ! state.absolute ) ) )
+    if ( !( state.first && ( !state.absolute )))
       elements.unshift Parse.skip delimiter
     state.first = false
     Parse.optional Parse.all elements
@@ -71,7 +71,7 @@ handlers = ( bindings, state ) ->
     state.optional = false
     bindings[ variable ] = []
     elements = [ list variable ]
-    if ( ! ( state.first && ( ! state.absolute ) ) )
+    if ( !( state.first && ( !state.absolute )))
       elements.unshift Parse.skip delimiter
     state.first = false
     Parse.all elements
@@ -93,6 +93,6 @@ visitor = ( bindings, absolute ) ->
         Parse.merge
       ]
     ( parser ) -> if state.optional then Parse.optional parser else parser
-  ]  
+  ]
 
 export { visitor }

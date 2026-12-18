@@ -30,7 +30,7 @@ handlers = ( bindings, state ) ->
   default: ( variable ) ->
     state.optional = false
     component variable
-  
+
   "?": ( variable ) ->
     bindings[ variable ] = null
     Parse.optional component variable

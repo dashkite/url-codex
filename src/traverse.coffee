@@ -7,7 +7,7 @@ import {
   flatten
 } from "./helpers"
 
-traverse = (tree, handlers) ->
+traverse = ( tree, handlers ) ->
 
   resolved = Val.clone tree
   resolve = ( item ) ->
@@ -53,18 +53,18 @@ traverse = (tree, handlers) ->
   else
     handlers.missing?.protocol?()
 
-  if resolved.origin?.domain? && ! Val.isEmpty resolved.origin?.domain
-    handlers.domain? resolved.origin.domain 
+  if resolved.origin?.domain? && !Val.isEmpty resolved.origin?.domain
+    handlers.domain? resolved.origin.domain
   else
     handlers.missing?.domain?()
 
-  if resolved.path? && ! Val.isEmpty resolved.path
-    handlers.path? resolved.path 
+  if resolved.path? && !Val.isEmpty resolved.path
+    handlers.path? resolved.path
   else
     handlers.missing?.path?()
 
-  if resolved.query? && ! Val.isEmpty resolved.query
-    handlers.query? resolved.query 
+  if resolved.query? && !Val.isEmpty resolved.query
+    handlers.query? resolved.query
   else
     handlers.missing?.query?()
 

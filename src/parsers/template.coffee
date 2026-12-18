@@ -29,7 +29,7 @@ modifier = Parse.pipe [
 
 expression = ( type ) ->
   Parse.pipe [
-    Parse.between [ ( Parse.text "{" ), ( Parse.text "}") ],
+    Parse.between [( Parse.text "{" ), ( Parse.text "}" )],
       Parse.pipe [
         Parse.all [
           variable
@@ -51,10 +51,10 @@ domain = Parse.pipe [
 
 origin = Parse.pipe [
   Parse.any [
-    Parse.all [ 
+    Parse.all [
       scheme
       Parse.skip Parse.text "//"
-      domain 
+      domain
     ]
     Parse.all [ scheme ]
   ]
@@ -66,13 +66,13 @@ path = Parse.pipe [
   Parse.any [
     Parse.all [
       Parse.skip Parse.text "/"
-      Parse.optional Parse.list ( Parse.text "/" ), 
+      Parse.optional Parse.list ( Parse.text "/" ),
         Parse.any [
           expression "path"
           component
         ]
     ]
-    Parse.list ( Parse.text "/" ), 
+    Parse.list ( Parse.text "/" ),
       Parse.any [
         expression "path"
         component
@@ -86,14 +86,14 @@ path = Parse.pipe [
 query = Parse.pipe [
   Parse.skip Parse.text "?"
   Parse.list ( Parse.skip Parse.text "&" ),
-    Parse.any [ 
+    Parse.any [
       Parse.pipe [
         expression "query"
         Parse.map ({ expression }) ->
           key: expression.variable
           value: { expression }
       ]
-      assignment 
+      assignment
     ]
   Parse.tag "query"
 ]
@@ -102,7 +102,7 @@ template = Parse.parser Parse.pipe [
   Parse.all [
     Parse.optional origin
     Parse.optional path
-    Parse.optional query 
+    Parse.optional query
   ]
   Parse.merge
   Parse.verify "origin or path",

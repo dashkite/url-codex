@@ -10,7 +10,7 @@ import * as Parsers from "./parsers"
 # messages.prefix = "url-codex"
 
 failure = ( code, context ) ->
-  new Error Text.interpolate failures[code], context
+  new Error Text.interpolate failures[ code ], context
 
 flatten = ( it ) ->
   result = []

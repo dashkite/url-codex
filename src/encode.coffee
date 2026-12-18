@@ -12,36 +12,36 @@ import {
 
 import { traverse } from "./traverse"
 
-required = (f) ->
+required = ( f ) ->
   ( bindings, description ) ->
     if bindings[ description.variable ]?
       f bindings, description
-    else 
-      throw failure "missing variable", 
+    else
+      throw failure "missing variable",
         variable: description.variable
 
 optional = ( f, fallback ) ->
   ( bindings, description ) ->
     if bindings[ description.variable ]?
       f bindings, description
-    else 
+    else
       fallback
 
-string = ( bindings, { variable } ) ->
+string = ( bindings, { variable }) ->
   value = bindings[ variable ]
   if Type.isString value
     value
   else
     throw failure "expected string", { variable }
 
-array = ( bindings, { variable } ) ->
+array = ( bindings, { variable }) ->
   value = bindings[ variable ]
   if Type.isArray value
     value
   else
     throw failure "expected array", { variable }
 
-object = ( bindings, { variable } ) ->
+object = ( bindings, { variable }) ->
   value = bindings[ variable ]
   if Type.isObject value
     value
@@ -73,7 +73,7 @@ evaluate = Fn.curry ( bindings, description ) ->
   modifier ?= "default"
   validators[ type ][ modifier ] bindings, description
 
-prefix = Fn.curry ( p, value ) -> 
+prefix = Fn.curry ( p, value ) ->
   if value? && value != "" then p + value else value
 
 suffix = Fn.curry ( s, value ) ->
@@ -82,7 +82,7 @@ suffix = Fn.curry ( s, value ) ->
 prefixPath = Fn.curry ( options, path ) ->
   { absolute, origin } = options
   if ( path == "" )
-    if ( ! origin )
+    if ( !origin )
       "/"
     else
       ""
@@ -121,7 +121,7 @@ encode = Fn.curry ( template, bindings ) ->
   domain = tree.origin?.domain?
   origin = ( protocol || domain )
   slash = ( /^[A-Za-z][A-Za-z0-9\+\-\.]*:\//.test template )
-  absolute = ( ! protocol ) || domain || slash
+  absolute = ( !protocol ) || domain || slash
   traverse tree,
     expression: evaluate bindings
     protocol: Fn.pipe [
@@ -144,7 +144,7 @@ encode = Fn.curry ( template, bindings ) ->
       It.select ({ key, value }) -> value?
       It.map ({ key, value }) ->
         if Type.isObject value
-          It.map ( ([ key, value ]) -> { key, value } ),
+          It.map (([ key, value ]) -> { key, value }),
             Object.entries value
         else { key, value }
       flatten
@@ -156,7 +156,7 @@ encode = Fn.curry ( template, bindings ) ->
     missing:
       # if there's no origin, include leading /
       path: -> result = "/" if result == ""
-          
+
   result
 
 export { encode }

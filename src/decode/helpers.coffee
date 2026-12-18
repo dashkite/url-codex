@@ -1,7 +1,9 @@
-# Map an value or expression to a handler.
-# Given a set of extraction handlers, determine which
-# one to call based on whether the value provided
-# is an expression and, if so, which modifier is specified.
+###
+Map an value or expression to a handler.
+Given a set of extraction handlers, determine which
+one to call based on whether the value provided
+is an expression and, if so, which modifier is specified.
+###
 
 evaluate = ( handlers ) ->
   ( value ) ->

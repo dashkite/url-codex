@@ -72,7 +72,7 @@ handlers = ( bindings, state ) ->
     group variable
 
 visitor = ( bindings ) ->
-  state = 
+  state =
     optional: true
     required: []
   Fn.pipe [
@@ -86,7 +86,7 @@ visitor = ( bindings ) ->
           Parse.merge
           Parse.verify "required query parameters",
             ( value ) ->
-              state.required.every (variable) -> value[ variable ]?
+              state.required.every ( variable ) -> value[ variable ]?
         ]
       ]
     ( parser ) -> if state.optional then Parse.optional parser else parser

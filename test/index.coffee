@@ -23,13 +23,13 @@ do ->
             assert.throws -> Parsers.url url
 
     ]
-    
+
     test "template parser", [
 
       # we should be able to parse URLs as template
       # that have no variables...
       test "no variables", [
-        
+
         test "success", do ->
           for { name, type, url, expect } in scenarios[ "url" ][ "success" ]
             test ( name ? url ), ->
@@ -60,7 +60,7 @@ do ->
           for { name, type, template, expect } in scenarios[ "template" ][ "failure" ]
             test ( name ? template ), ->
               assert.throws -> Parsers.template template
-      
+
       ]
 
     ]
@@ -117,7 +117,7 @@ do ->
       test "failure", do ->
         for { name, template, url } in scenarios[ "decode" ][ "failure" ]
           test ( name ? template ), ->
-            assert !(match template, url)
+            assert !( match template, url )
 
     ]
   ]
